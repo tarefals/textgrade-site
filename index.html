@@ -13,12 +13,12 @@
 <body class="home">
 
 <header class="hero"><div class="wrap">
-  <div class="bar"><a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36">TEXTGRADE</a><span class="soon">Coming to iPhone</span></div>
+  <div class="bar"><a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36">TEXTGRADE</a><span class="soon" data-live="On the App Store">Coming to iPhone</span></div>
   <div class="hero-grid">
     <div>
       <h1>Your chat gets a grade.</h1>
       <p class="lead">Textgrade reads one of your chats and turns it into a report card: how into it they seem, who does the work, and the numbers behind it. All on your iPhone, all for fun.</p>
-      <a class="btn" href="#try">Grade a made-up chat</a>
+      <div class="cta"><a class="btn store" hidden>Download on the App Store</a><a class="btn" href="#try">Grade a made-up chat</a></div>
     </div>
     <div class="film">
       <video id="film" src="assets/hero.mp4" poster="assets/hero-poster.jpg" width="864" height="1080" muted loop playsinline preload="metadata" aria-label="A made-up chat with Jordan turns into a report card: 84 out of 100, grade A."></video>
@@ -116,7 +116,8 @@
 </main>
 
 <footer><div class="wrap">
-  <h2>Textgrade is coming to iPhone</h2>
+  <h2 data-live="Grade your first chat">Textgrade is coming to iPhone</h2>
+  <a class="btn store" hidden>Download on the App Store</a>
   <nav aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:textgrade@tarefals.anonaddy.com">Support: textgrade@tarefals.anonaddy.com</a></nav>
   <p>For entertainment only. Textgrade is for adults aged 18 and over.</p>
   <p>Not affiliated with, endorsed by or sponsored by Meta, Instagram, WhatsApp or Apple. All trademarks belong to their owners.</p>
