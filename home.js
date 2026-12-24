@@ -4,6 +4,14 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (v, lo = 0, hi = 100) => Math.min(hi, Math.max(lo, v));
 const replay = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
 
+/* The App Store page. While this is empty the site says "Coming to iPhone" and shows no download button. */
+const APP_STORE = "";
+if (APP_STORE) {
+  document.querySelectorAll(".store").forEach(a => { a.href = APP_STORE; a.hidden = false; });
+  document.querySelectorAll("[data-live]").forEach(el => { el.textContent = el.dataset.live; });
+  document.querySelector(".cta .btn:not(.store)").classList.add("light");
+}
+
 /* Opening film (made with HyperFrames). Plays only while on screen, and never by itself with reduced motion. */
 {
   const film = $("film"), btn = $("film-btn");
