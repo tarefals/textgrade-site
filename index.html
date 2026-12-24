@@ -1,8 +1,124 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Textgrade</title><link rel="stylesheet" href="style.css"></head><body>
-<h1>Textgrade</h1>
-<p>A for-fun report card for your chats. Everything runs on your iPhone; your messages never leave it.</p>
-<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
-<p class="meta">Support: <a href="mailto:textgrade@tarefals.anonaddy.com">textgrade@tarefals.anonaddy.com</a></p>
+<title>Textgrade: a report card for your chats</title>
+<meta name="description" content="Textgrade turns a chat into a for-fun report card: one score, one grade and the numbers behind it. Everything runs on your iPhone.">
+<meta name="theme-color" content="#FF3D8B">
+<meta property="og:title" content="Textgrade: a report card for your chats"><meta property="og:description" content="One score, one grade and the numbers behind it. Everything runs on your iPhone.">
+<meta property="og:image" content="https://tarefals.github.io/textgrade-site/assets/hero-poster.jpg">
+<link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/textgrade-pop.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="home.js" defer></script></head>
+<body class="home">
+
+<header class="hero"><div class="wrap">
+  <div class="bar"><a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36">TEXTGRADE</a><span class="soon">Coming to iPhone</span></div>
+  <div class="hero-grid">
+    <div>
+      <h1>Your chat gets a grade.</h1>
+      <p class="lead">Textgrade reads one of your chats and turns it into a report card: how into it they seem, who does the work, and the numbers behind it. All on your iPhone, all for fun.</p>
+      <a class="btn" href="#try">Grade a made-up chat</a>
+    </div>
+    <div class="film">
+      <video id="film" src="assets/hero.mp4" poster="assets/hero-poster.jpg" width="864" height="1080" muted loop playsinline preload="metadata" aria-label="A made-up chat with Jordan turns into a report card: 84 out of 100, grade A."></video>
+      <button id="film-btn" type="button" hidden>Pause</button>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="try" id="try"><div class="wrap">
+  <h2>Change how Jordan texts</h2>
+  <p class="lead">Jordan is made up. The score isn't: these are the six things Textgrade measures, weighted the way the app weighs them.</p>
+  <noscript><p class="lead">This part needs JavaScript. The six things: who texts first, reply speed, share of the words, questions, warm emojis and late-night texts.</p></noscript>
+  <div class="presets" role="group" aria-label="Kinds of texter">
+    <button type="button" data-set="8,-1.6,15,3,0,0">Dry texter</button>
+    <button type="button" data-set="40,-0.6,42,14,8,3">Mixed signals</button>
+    <button type="button" data-set="68,0.8,62,28,26,14">Down bad</button>
+  </div>
+  <div class="lab">
+    <div class="panel dials">
+      <div class="mini" aria-hidden="true"><span>Jordan's score</span><b class="m-score"></b><b class="m-grade"></b></div>
+      <div class="dial"><label for="d0">Texts first <output id="o0" for="d0"></output></label><input id="d0" type="range" min="0" max="80" step="1" value="50"></div>
+      <div class="dial"><label for="d1">Reply speed <output id="o1" for="d1"></output></label><input id="d1" type="range" min="-2" max="1" step="0.1" value="0"></div>
+      <div class="dial"><label for="d2">Share of the words <output id="o2" for="d2"></output></label><input id="d2" type="range" min="0" max="80" step="1" value="50"></div>
+      <div class="dial"><label for="d3">Asks questions <output id="o3" for="d3"></output></label><input id="d3" type="range" min="0" max="30" step="1" value="15"></div>
+      <div class="dial"><label for="d4">Warm emojis <output id="o4" for="d4"></output></label><input id="d4" type="range" min="0" max="30" step="1" value="12"></div>
+      <div class="dial"><label for="d5">After midnight <output id="o5" for="d5"></output></label><input id="d5" type="range" min="0" max="20" step="1" value="6"></div>
+    </div>
+    <div class="panel chat"><div class="chat-head"><i aria-hidden="true">J</i>Jordan</div><div class="thread" id="thread"></div></div>
+    <div class="panel result">
+      <div class="card-top"><span>TEXTGRADE</span><span>REPORT CARD</span></div>
+      <h3>Jordan's interest in you</h3>
+      <div class="scores"><span class="big" id="score">–</span><span class="stamp" id="grade">–</span></div>
+      <p class="small">Interest Score, out of 100</p>
+      <p class="verdict" id="verdict"></p>
+      <div class="tones" role="group" aria-label="Comment tone">
+        <button type="button" data-tone="0">Gentle</button><button type="button" data-tone="1" aria-pressed="true">Honest</button><button type="button" data-tone="2">Roast</button>
+      </div>
+    </div>
+  </div>
+  <p id="live" class="sr" role="status"></p>
+  <p class="note">A score reads texting patterns, not feelings. It's for fun.</p>
+</div></section>
+
+<section class="cards" id="cards" aria-labelledby="cards-h">
+  <div class="wrap"><h2 id="cards-h">Then it deals the cards</h2>
+  <p class="lead">Tap a card to turn it over, like in the app. The numbers are from a made-up chat.</p></div>
+  <div class="deck" id="deck" tabindex="0" role="group" aria-label="Report cards">
+    <article class="rc" style="--c:var(--pink)"><div class="card-top"><span>TEXTGRADE</span><span>REPORT CARD</span></div><h3>Who likes who more?</h3>
+      <div class="in"><div class="vs"><div>You <b>61</b></div><div class="track"><i class="w" style="--v:61"></i></div></div><div class="vs"><div>Jordan <b>84</b></div><div class="track"><i style="--v:84"></i></div></div><p class="say">Jordan is putting in more effort.</p></div>
+      <p class="small foot">For fun · patterns, not feelings</p></article>
+    <article class="rc" style="--c:var(--blue)"><div class="card-top"><span>TEXTGRADE</span><span>REPORT CARD</span></div><h3>Is Jordan cooling off?</h3>
+      <div class="in"><div class="cols"><div><b>84</b><i class="w" style="--v:84"></i>90 days before</div><div><b>41</b><i style="--v:41"></i>Last 30 days</div></div><p class="say">Their texting energy dropped 43 points lately.</p></div>
+      <p class="small foot">For fun · patterns, not feelings</p></article>
+    <article class="rc" style="--c:var(--orange)"><div class="card-top"><span>TEXTGRADE</span><span>REPORT CARD</span></div><h3>Sweet talk and laughs</h3>
+      <div class="in"><table><thead><tr><td></td><th scope="col">YOU</th><th scope="col">JORDAN</th></tr></thead><tbody><tr><td>Sweet texts ❤️</td><td>96</td><td><mark>214</mark></td></tr><tr><td>Laughs 😂</td><td><mark>183</mark></td><td>120</td></tr></tbody></table><p class="say">Jordan is the sweet one.</p></div>
+      <p class="small foot">For fun · patterns, not feelings</p></article>
+    <article class="rc" style="--c:var(--lime)"><div class="card-top"><span>TEXTGRADE</span><span>REPORT CARD</span></div><h3>Who makes the plans?</h3>
+      <div class="in"><table><thead><tr><td></td><th scope="col">YOU</th><th scope="col">JORDAN</th></tr></thead><tbody><tr><td>Plan-like texts</td><td><mark>58</mark></td><td>21</td></tr><tr><td>Plans answered</td><td>17</td><td><mark>49</mark></td></tr></tbody></table><p class="say">You make the plans.</p></div>
+      <p class="small foot">For fun · patterns, not feelings</p></article>
+    <article class="rc" style="--c:var(--blue)"><div class="card-top"><span>TEXTGRADE</span><span>REPORT CARD</span></div><h3>When you two talk</h3>
+      <div class="in"><p class="say" style="margin:0"><span class="chip">8 PM</span>is your hour</p><div class="hours" id="hours" role="img" aria-label="Most texts are sent around 8 PM"></div><div class="axis" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div></div>
+      <p class="small foot">For fun · patterns, not feelings</p></article>
+    <article class="rc" style="--c:var(--lime)"><div class="card-top"><span>TEXTGRADE</span><span>REPORT CARD</span></div><h3>How to improve</h3>
+      <div class="in"><p class="say" style="margin:0">3 things to work on. The biggest comes first.</p><ol><li>Start more chats<small>You open 33% of your chats</small></li><li>Ask more questions<small>9% of your texts ask something</small></li><li>Send one text, then wait<small>You double-text 38×, Jordan 6×</small></li></ol></div>
+      <p class="small foot">For fun · patterns, not feelings</p></article>
+  </div>
+  <div class="deck-nav"><button class="btn light" id="prev" type="button">Back</button><span id="pos">1 / 6</span><button class="btn" id="next" type="button">Next card</button></div>
+</section>
+
+<section class="how" id="how"><div class="wrap">
+  <h2>Three ways to hand it in</h2>
+  <div class="ways">
+    <details name="ways" open><summary>Screenshots</summary><p>Any chat: iMessage, Snapchat, dating apps. Pick the screenshots from your photos and the report is ready in a minute. Screenshots don't show reply times, so those are left out of the score.</p></details>
+    <details name="ways"><summary>WhatsApp</summary><p>Open one chat in WhatsApp, use Export chat, then pick the file in Textgrade.</p></details>
+    <details name="ways"><summary>Instagram DMs</summary><p>All your DMs at once. Ask Instagram for a copy of your messages, and Textgrade walks you through each tap. Instagram takes a few minutes to a few hours to prepare the file.</p></details>
+  </div>
+</div></section>
+
+<section class="stay" id="privacy"><div class="wrap stay-grid">
+  <div>
+    <h2>Your chats stay on your iPhone</h2>
+    <p class="lead">Textgrade reads and grades them right there. No account, no upload, no ads, no tracking. We have no server that could receive your messages.</p>
+    <p class="lead js-only">Go on, try to drag one out.</p>
+    <p class="tally js-only">Tries: <b id="tries">0</b> · Messages that got out: <b>0</b></p>
+    <p class="lead"><a href="privacy.html">Read the privacy policy</a></p>
+  </div>
+  <div class="pen" id="pen"><div class="phone"></div>
+    <button type="button" class="toss" style="top:78px;background:var(--lime)">miss you 😊</button>
+    <button type="button" class="toss" style="top:166px;background:var(--white)">who is Alex??</button>
+    <button type="button" class="toss" style="top:254px;background:var(--pink)">ok don't laugh</button>
+    <button type="button" class="toss" style="top:342px;background:var(--orange)">still up?</button>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h2>Textgrade is coming to iPhone</h2>
+  <nav aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:textgrade@tarefals.anonaddy.com">Support: textgrade@tarefals.anonaddy.com</a></nav>
+  <p>For entertainment only. Textgrade is for adults aged 18 and over.</p>
+  <p>Not affiliated with, endorsed by or sponsored by Meta, Instagram, WhatsApp or Apple. All trademarks belong to their owners.</p>
+</div></footer>
 </body></html>
